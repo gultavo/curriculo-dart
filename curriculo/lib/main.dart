@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 Map<String, List<String>> dicio = {
   'projetos': [
@@ -54,10 +53,15 @@ class _PaginaInicialState extends State<PaginaInicial> {
       body: ListView(
         padding: EdgeInsets.all(25.0),
         children: [
-          CircleAvatar(
+          FittedBox(
+            fit: BoxFit.contain,
+            child: 
+            CircleAvatar(
             backgroundImage: AssetImage("images/eu.jpeg"),
-            radius: 170,
+            radius: 110,
           ),
+          ),
+          
 
           Container(
             padding: EdgeInsets.all(20.0),
@@ -214,9 +218,14 @@ class _AdicionarInfoState extends State<AdicionarInfo> {
   }
 }
 
-class Escolaridade extends StatelessWidget {
+class Escolaridade extends StatefulWidget {
   const Escolaridade({super.key});
 
+  @override
+  State<Escolaridade> createState() => _EscolaridadeState();
+}
+
+class _EscolaridadeState extends State<Escolaridade> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -229,7 +238,18 @@ class Escolaridade extends StatelessWidget {
         padding: EdgeInsets.all(30.0),
         itemCount: dicio['escolaridade']!.length,
         itemBuilder: (BuildContext context, int index) {
-          return ListTile(title: Text(dicio['escolaridade']![index]));
+          return Dismissible(
+            key: Key(dicio['escolaridade']![index]),
+            background: Container(color: Colors.red,),
+            onDismissed: (DismissDirection direction) {
+              setState(() {
+                dicio['escolaridade']!.removeAt(index);
+              });
+            },
+            child: ListTile(
+              title: Text(dicio['escolaridade']![index])
+            ),
+          );
         },
       ),
     );
@@ -256,16 +276,32 @@ class _ProjetosState extends State<Projetos> {
         padding: EdgeInsets.all(30.0),
         itemCount: dicio['projetos']!.length,
         itemBuilder: (BuildContext context, int index) {
-          return ListTile(title: Text(dicio['projetos']![index]));
+          return Dismissible(
+            key: Key(dicio['projetos']![index]),
+            background: Container(color: Colors.red,),
+            onDismissed: (DismissDirection direction) {
+              setState(() {
+                dicio['projetos']!.removeAt(index);
+              });
+            },
+            child: ListTile(
+              title: Text(dicio['projetos']![index])
+            ),
+          );
         },
       ),
     );
   }
 }
 
-class Recomendacao extends StatelessWidget {
+class Recomendacao extends StatefulWidget {
   const Recomendacao({super.key});
 
+  @override
+  State<Recomendacao> createState() => _RecomendacaoState();
+}
+
+class _RecomendacaoState extends State<Recomendacao> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -278,7 +314,18 @@ class Recomendacao extends StatelessWidget {
         padding: EdgeInsets.all(30.0),
         itemCount: dicio['recomendacao']!.length,
         itemBuilder: (BuildContext context, int index) {
-          return ListTile(title: Text(dicio['recomendacao']![index]));
+          return Dismissible(
+            key: Key(dicio['recomendacao']![index]),
+            background: Container(color: Colors.red,),
+            onDismissed: (DismissDirection direction) {
+              setState(() {
+                dicio['recomendacao']!.removeAt(index);
+              });
+            },
+            child: ListTile(
+              title: Text(dicio['recomendacao']![index])
+            ),
+          );
         },
       ),
     );
